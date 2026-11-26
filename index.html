@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=240, height=282, initial-scale=1, user-scalable=no">
+<title>R.A.D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app" aria-live="polite">
+
+  <!-- ============ SCREEN 1: COLD OPEN ============ -->
+  <section id="splash" class="screen" aria-label="R.A.D startup">
+    <img id="splashArt" src="./assets/splash-art.png" alt="R.A.D — GFS, God's Favorite Sons">
+    <div id="splashScan" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ SCREEN 2: MAIN ============ -->
+  <section id="main" class="screen" hidden aria-label="R.A.D main screen">
+    <header id="hdr">
+      <div class="hdrLogo">R.A.D<span class="hdrGfs">GFS</span></div>
+      <div id="hwInd" class="hwInd" hidden></div>
+      <div id="buildChip" class="buildChip" title="Build revision">--</div>
+    </header>
+
+    <div class="whatNow">WHAT NOW?</div>
+
+    <div id="taskRow" class="taskRow">
+      <div class="spriteBox" aria-hidden="true">
+        <div class="earLayer" id="earL"><canvas id="cvEarL" width="26" height="32"></canvas></div>
+        <div class="earLayer" id="earR"><canvas id="cvEarR" width="26" height="32"></canvas></div>
+        <canvas id="cvHead" width="26" height="32"></canvas>
+      </div>
+      <div class="taskText">
+        <h1 id="taskTitle">—</h1>
+        <div id="taskNext" class="taskNext">—</div>
+      </div>
+    </div>
+
+    <div class="flameStrip" aria-hidden="true"></div>
+
+    <button id="primaryAction" class="primaryAction" type="button">OPEN IN LIGHTBURN →</button>
+
+    <div class="btnRow">
+      <button id="btnHelp" class="bigBtn" type="button">
+        <span class="glyph" aria-hidden="true">?</span><span class="lbl">HELP ME</span>
+      </button>
+      <button id="btnDone" class="bigBtn done" type="button">
+        <span class="glyph" aria-hidden="true">✓</span><span class="lbl">DONE</span>
+      </button>
+      <button id="btnNotNow" class="bigBtn" type="button">
+        <span class="glyph" aria-hidden="true">◷</span><span class="lbl">NOT NOW</span>
+      </button>
+    </div>
+
+    <div id="holdBar" class="holdBar">
+      <span class="bars" aria-hidden="true"></span>
+      <span id="holdLbl">HOLD TO TALK</span>
+    </div>
+
+    <div id="demoBar" class="demoBar"><span id="modeChip">DEMO</span><span id="demoNote">fictional task · no real job</span></div>
+  </section>
+
+  <!-- ============ HELP ============ -->
+  <section id="help" class="screen sheet" hidden aria-label="Help">
+    <div class="sheetHead"><span>HELP ME</span><button id="helpClose" class="xBtn" type="button" aria-label="Back to task">✕</button></div>
+    <div class="sheetBody" id="helpBody"></div>
+    <div class="sheetFoot">
+      <div class="finePrint" id="helpFine"></div>
+      <button id="helpBack" class="wideBtn" type="button">BACK TO TASK</button>
+    </div>
+  </section>
+
+  <!-- ============ LIGHTBURN LOCAL SIMULATION ============ -->
+  <section id="lb" class="screen sheet" hidden aria-label="LightBurn local simulation">
+    <div class="sheetHead"><span>LIGHTBURN · LOCAL SIM</span><span class="simTag">NO JOB RUNS</span></div>
+    <div class="lbStage"><canvas id="lbCanvas" width="216" height="130"></canvas></div>
+    <div class="lbViews">
+      <button id="lbOriginal" class="viewBtn on" type="button">ORIGINAL</button>
+      <button id="lbFix" class="viewBtn" type="button">FIX</button>
+      <button id="lbCompare" class="viewBtn" type="button">COMPARE</button>
+    </div>
+    <div class="lbCaption" id="lbCaption">Two paths, one badge.</div>
+    <div class="lbFoot">
+      <div class="finePrint">Simulated. Nothing is sent to LightBurn or any machine.</div>
+      <button id="lbBack" class="wideBtn" type="button">BACK TO TASK</button>
+    </div>
+  </section>
+
+  <!-- ============ ROAST / REWARD ============ -->
+  <section id="roast" class="screen sheet" hidden aria-label="Roast">
+    <div class="sheetHead"><span>ONE ROAST</span><span class="simTag" id="roastTag">—</span></div>
+    <div class="roastBody" id="roastBody">—</div>
+    <div class="roastRate">
+      <button class="rateBtn" data-rate="sucked" type="button">SUCKED</button>
+      <button class="rateBtn" data-rate="hilarious" type="button">HILARIOUS</button>
+      <button class="rateBtn" data-rate="meaner" type="button">MEANER</button>
+      <button class="rateBtn" data-rate="toofar" type="button">TOO FAR</button>
+    </div>
+    <div class="lbFoot">
+      <div class="finePrint">Rating is optional. Tap the task to go on.</div>
+      <button id="roastBack" class="wideBtn" type="button">BACK TO TASK</button>
+    </div>
+  </section>
+
+  <!-- ============ FILE REVIEW (second demo task) ============ -->
+  <section id="review" class="screen sheet" hidden aria-label="File review simulation">
+    <div class="sheetHead"><span>FILE REVIEW · LOCAL SIM</span><span class="simTag">NO FILE TOUCHED</span></div>
+    <div class="sheetBody" id="reviewBody"></div>
+    <div class="lbFoot">
+      <div class="finePrint">Simulated listing. Nothing on this device was read, moved or deleted.</div>
+      <button id="reviewBack" class="wideBtn" type="button">BACK TO TASK</button>
+    </div>
+  </section>
+
+  <!-- ============ WAITING / EMPTY ============ -->
+  <section id="waiting" class="screen sheet" hidden aria-label="Waiting">
+    <div class="waitWrap">
+      <div class="waitBig" id="waitBig">WAITING</div>
+      <div class="waitSmall" id="waitSmall">—</div>
+    </div>
+    <div class="lbFoot">
+      <button id="waitBack" class="wideBtn" type="button">HOLD ON</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+
+<script src="./build-info.js"></script>
+<script src="./sprite.js"></script>
+<script src="./lightburn.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
